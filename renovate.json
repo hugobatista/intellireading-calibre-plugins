@@ -6,7 +6,9 @@
   "prCreation": "not-pending",
   "internalChecksFilter": "strict",
   "internalChecksAsSuccess": true,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "pinDigests": true,
   "osvVulnerabilityAlerts": true,
   "timezone": "Europe/Lisbon",
