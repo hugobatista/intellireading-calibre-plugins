@@ -7,6 +7,8 @@ on:
     # only when python files are changed
     paths: 
       - '**.py'
+      - 'pyproject.toml'
+      - '.github/workflows/**'
   pull_request:
     branches: [master, main]
   
