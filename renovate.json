@@ -1,0 +1,70 @@
+{
+  "extends": [
+    "config:recommended"
+  ],
+  "minimumReleaseAge": "5 days",
+  "prCreation": "not-pending",
+  "internalChecksFilter": "strict",
+  "internalChecksAsSuccess": true,
+  "dependencyDashboard": true,
+  "pinDigests": true,
+  "osvVulnerabilityAlerts": true,
+  "timezone": "Europe/Lisbon",
+  "labels": [
+    "dependencies"
+  ],
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 10,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "at any time"
+    ]
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "non-major dependency updates"
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "dependencies",
+        "major-update"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "minimumReleaseAge": "5 days"
+    },
+    {
+      "matchUpdateTypes": [
+        "pin",
+        "pinDigest"
+      ],
+      "minimumReleaseAge": null,
+      "prCreation": "immediate",
+      "internalChecksFilter": "none"
+    },
+    {
+      "matchCategories": [
+        "security"
+      ],
+      "labels": [
+        "dependencies",
+        "security"
+      ],
+      "prPriority": 10,
+      "groupName": "security updates",
+      "dependencyDashboardApproval": false,
+      "minimumReleaseAge": null
+    }
+  ]
+}
