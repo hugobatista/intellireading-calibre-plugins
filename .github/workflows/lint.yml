@@ -39,19 +39,19 @@ jobs:
         run: echo ${{ steps.datetime.outputs.datetime }}
 
       - name: Checkout Code
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v6.2.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: 3.11
       
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install black
-          pip install ruff
-          pip install mypy
+          pip install black==26.10.1
+          pip install ruff==0.17.3
+          pip install mypy==2.4.1
       
       - name: Lint with black
         run: |

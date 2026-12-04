@@ -128,8 +128,7 @@ class ConfigWidget(QWidget):
             intensity_index = self.bold_intensity_combo.findData(DEFAULT_BOLD_INTENSITY)
         self.bold_intensity_combo.setCurrentIndex(intensity_index)
         self.bold_intensity_combo.setToolTip(
-            "How strong the visual bold effect is: 1 = subtle, 5 = strongest. "
-            "Only applies to Visual bold styles."
+            "How strong the visual bold effect is: 1 = subtle, 5 = strongest. " "Only applies to Visual bold styles."
         )
         intensity_layout.addWidget(self.bold_intensity_combo)
         intensity_layout.addStretch()
