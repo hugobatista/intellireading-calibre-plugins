@@ -160,9 +160,6 @@ class PluginWidget(EPUBPluginWidget, EPUBUIForm):
         QtCore.QMetaObject.connectSlotsByName(Form)
 
     def _update_bold_intensity_enabled(self, *_args: object) -> None:
-        enabled = (
-            self.opt_epubmg_enable_metaguiding.isChecked()
-            and self.opt_epubmg_bold_style.currentText() != "tag"
-        )
+        enabled = self.opt_epubmg_enable_metaguiding.isChecked() and self.opt_epubmg_bold_style.currentText() != "tag"
         self.opt_epubmg_bold_intensity_label.setEnabled(enabled)
         self.opt_epubmg_bold_intensity.setEnabled(enabled)
