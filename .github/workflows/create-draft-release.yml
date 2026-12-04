@@ -51,7 +51,7 @@
         run: echo ${{ steps.datetime.outputs.datetime }}
   
       - name: Checkout
-        uses: actions/checkout@v4.1.0
+        uses: actions/checkout@v7.0.1
       
       - name: Zip plugin folders
         run: |
