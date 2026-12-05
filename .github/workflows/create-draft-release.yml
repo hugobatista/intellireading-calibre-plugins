@@ -46,8 +46,8 @@
       - name: Get current date and time
         id: datetime
         run: |
-          datetime=$(date +'%Y-%m-%dT%H-%M-%SZ')
-          echo "datetime=$datetime" >> $GITHUB_OUTPUT
+          datetime="$(date +'%Y-%m-%dT%H-%M-%SZ')"
+          echo "datetime=${datetime}" >> "$GITHUB_OUTPUT"
   
       - name: Display Run Name
         run: echo ${{ steps.datetime.outputs.datetime }}

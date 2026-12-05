@@ -37,8 +37,8 @@ jobs:
       - name: Get current date and time
         id: datetime
         run: |
-          datetime=$(date +'%Y-%m-%dT%H-%M-%SZ')
-          echo "datetime=$datetime" >> $GITHUB_OUTPUT
+          datetime="$(date +'%Y-%m-%dT%H-%M-%SZ')"
+          echo "datetime=${datetime}" >> "$GITHUB_OUTPUT"
 
       - name: Display date/time in output (forensics when triaging issues)
         run: echo ${{ steps.datetime.outputs.datetime }}
@@ -46,6 +46,9 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Calibre 8.4+ embeds Python 3.11 and plugins run inside that
+      # interpreter. This repo intentionally keeps 3.11 as a documented
+      # exception to the 3.12+ minimum used by standalone projects.
       - name: Set up Python 3.11
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

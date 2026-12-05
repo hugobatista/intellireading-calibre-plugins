@@ -20,7 +20,7 @@ PRs that are too large to review efficiently will be asked to be split.
 
 ## Prerequisites
 
-- **Python 3.11**
+- **Python 3.11** — matches the interpreter embedded in Calibre 8.4+. The plugins run inside Calibre, so this repo intentionally keeps 3.11 as a documented exception to the 3.12+ minimum used by standalone projects.
 - **Calibre** installed locally, with `calibre-customize` and `calibre-debug` available. The helper script uses `/opt/calibre` by default; set `CALIBRE_DIR` to point elsewhere
 - **black**, **ruff**, and **mypy** installed via pip
 
