@@ -11,6 +11,15 @@
   },
   "pinDigests": true,
   "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "dependencies",
+      "security"
+    ],
+    "minimumReleaseAge": null,
+    "prConcurrentLimit": 5
+  },
   "timezone": "Europe/Lisbon",
   "labels": [
     "dependencies"
