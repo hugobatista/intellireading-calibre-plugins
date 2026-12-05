@@ -27,7 +27,7 @@
   "prHourlyLimit": 2,
   "prConcurrentLimit": 10,
   "lockFileMaintenance": {
-    "enabled": true,
+    "enabled": false,
     "schedule": [
       "at any time"
     ]
@@ -65,6 +65,45 @@
       "internalChecksFilter": "none"
     },
     {
+      "matchDepTypes": [
+        "devDependencies",
+        "dependency-groups"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "dev dependencies",
+      "minimumReleaseAge": "10 days",
+      "internalChecksFilter": "flexible",
+      "prCreation": "immediate",
+      "automerge": true,
+      "platformAutomerge": false
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "groupName": "GitHub Actions",
+      "automerge": true,
+      "platformAutomerge": false
+    },
+    {
+      "matchUpdateTypes": [
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
       "matchCategories": [
         "security"
       ],
@@ -77,5 +116,7 @@
       "dependencyDashboardApproval": false,
       "minimumReleaseAge": null
     }
-  ]
+  ],
+  "platformAutomerge": true,
+  "automergeStrategy": "merge-commit"
 }
