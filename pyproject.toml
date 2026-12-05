@@ -1,3 +1,9 @@
+# Black configuration mirrors the lint workflow.
+# Without it, local runs and editors use black's default of 88 columns
+# while CI checks with 120, so formatting mismatches only fail in CI.
+[tool.black]
+line-length = 120
+
 # Ruff configuration mirrors the lint workflow.
 # Keep the rule selection explicit: changes to ruff's default rules
 # (such as in 0.17) must not break the CI without a code change.

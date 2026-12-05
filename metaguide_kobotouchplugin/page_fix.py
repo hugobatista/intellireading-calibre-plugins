@@ -20,14 +20,14 @@ _TITLE_EXT_RE = re.compile(r"\.kepub(\.epub)?$", re.IGNORECASE)
 
 
 def _book_path(content_id: str) -> str:
-    return content_id[len("file://"):] if content_id.startswith("file://") else content_id
+    return content_id[len("file://") :] if content_id.startswith("file://") else content_id
 
 
 def _normalize_content_id(content_id: str) -> str:
     if content_id.startswith("file://"):
-        return content_id.replace(
-            "file:///mnt/onboard//", "file:///mnt/onboard/"
-        ).replace("file:///mnt/sd//", "file:///mnt/sd/")
+        return content_id.replace("file:///mnt/onboard//", "file:///mnt/onboard/").replace(
+            "file:///mnt/sd//", "file:///mnt/sd/"
+        )
     if content_id.startswith("/mnt/onboard/") or content_id.startswith("/mnt/sd/"):
         return "file://" + content_id
     return content_id
@@ -45,9 +45,10 @@ def _book_title(device_name: str, mi: Optional[Metadata]) -> str:
 
 
 def _table_exists(connection: Any, name: str) -> bool:
-    return connection.execute(
-        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)
-    ).fetchone() is not None
+    return (
+        connection.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)).fetchone()
+        is not None
+    )
 
 
 def _content_columns(connection: Any) -> set[str]:
@@ -260,9 +261,7 @@ def _insert_structure(
             (content_id,),
         ).fetchone()
         if existing:
-            common.log.info(
-                f"Kobo page-count fix skipped for '{title}': book already exists in the Kobo database"
-            )
+            common.log.info(f"Kobo page-count fix skipped for '{title}': book already exists in the Kobo database")
             driver._log_and_show_message(
                 f'Page-count fix skipped for "{title}": delete and re-send it to rebuild the page counts',
                 4000,
@@ -288,8 +287,8 @@ def _insert_structure(
         )
         chapter_paths: dict[str, str] = {}
         for index, path in enumerate(structure.spine):
-            chapter_id = f"{book_path}!!{path}"
-            chapter_paths[path] = chapter_id
+            spine_chapter_id = f"{book_path}!!{path}"
+            chapter_paths[path] = spine_chapter_id
             _insert_content_row(
                 connection,
                 columns,
@@ -304,19 +303,13 @@ def _insert_structure(
                     structure.offsets[index],
                 ),
             )
-        unquoted_chapters = {
-            unquote(path): chapter_id for path, chapter_id in chapter_paths.items()
-        }
+        unquoted_chapters = {unquote(path): chapter_id for path, chapter_id in chapter_paths.items()}
         seen_toc: set[str] = set()
         toc_index = 0
         for entry in structure.toc:
-            chapter_id = chapter_paths.get(entry.path) or unquoted_chapters.get(
-                unquote(entry.path)
-            )
+            chapter_id = chapter_paths.get(entry.path) or unquoted_chapters.get(unquote(entry.path))
             if chapter_id is None:
-                common.log.debug(
-                    f"TOC entry '{entry.path}' does not match a spine item; skipping"
-                )
+                common.log.debug(f"TOC entry '{entry.path}' does not match a spine item; skipping")
                 continue
             toc_path = chapter_id.split("!!", 1)[-1]
             toc_id = f"{book_path}!!{toc_path}-{entry.depth}"
@@ -341,20 +334,13 @@ def _insert_structure(
             toc_index += 1
         if toc_index == 0:
             raise RuntimeError("no TOC entry matches the KEPUB spine")
-        connection.execute(
-            "DELETE FROM volume_shortcovers WHERE volumeId = ?", (content_id,)
-        )
+        connection.execute("DELETE FROM volume_shortcovers WHERE volumeId = ?", (content_id,))
         connection.executemany(
-            "INSERT OR REPLACE INTO volume_shortcovers "
-            "(volumeId, shortcoverId, VolumeIndex) VALUES (?, ?, ?)",
-            [
-                (content_id, f"{book_path}!!{path}", index)
-                for index, path in enumerate(structure.spine)
-            ],
+            "INSERT OR REPLACE INTO volume_shortcovers " "(volumeId, shortcoverId, VolumeIndex) VALUES (?, ?, ?)",
+            [(content_id, f"{book_path}!!{path}", index) for index, path in enumerate(structure.spine)],
         )
     common.log.info(
-        f"Pre-created Kobo page counts for '{title}' "
-        f"({len(structure.spine)} chapters, {toc_index} TOC entries)"
+        f"Pre-created Kobo page counts for '{title}' " f"({len(structure.spine)} chapters, {toc_index} TOC entries)"
     )
     driver._log_and_show_message(
         f'Pre-created page counts for "{title}" ({len(structure.spine)} chapters)',
@@ -364,9 +350,7 @@ def _insert_structure(
     return content_id
 
 
-def insert_db_first_book(
-    driver: Any, device_name: str, mi: Optional[Metadata]
-) -> Optional[str]:
+def insert_db_first_book(driver: Any, device_name: str, mi: Optional[Metadata]) -> Optional[str]:
     """Create the complete Kobo database structure for a newly uploaded KEPUB."""
     if driver.isTolinoDevice():
         return None
@@ -388,8 +372,7 @@ def insert_db_first_book(
     if structure is None:
         title = _book_title(device_name, mi)
         common.log.warning(
-            f"Kobo page-count fix skipped for '{title}': could not read the KEPUB structure "
-            "(missing spine or TOC)"
+            f"Kobo page-count fix skipped for '{title}': could not read the KEPUB structure " "(missing spine or TOC)"
         )
         driver._log_and_show_message(
             f'Page-count fix skipped for "{title}": could not read its KEPUB structure',
@@ -430,9 +413,7 @@ def insert_db_first_books(
         try:
             insert_db_first_book(driver, device_name, mi)
         except Exception as e:  # pylint: disable=broad-except
-            common.log.error(
-                f"Could not pre-create Kobo page counts for '{device_name}': {e}"
-            )
+            common.log.error(f"Could not pre-create Kobo page counts for '{device_name}': {e}")
             driver._log_and_show_message(
                 f'Page-count fix failed for "{_book_title(device_name, mi)}": {e}',
                 5000,
@@ -461,9 +442,7 @@ def cleanup_deleted_books(driver: Any, paths: List[str]) -> None:
             continue
         if content_id:
             content_ids.append(content_id)
-            common.log.debug(
-                f"Kobo page-count cleanup: '{raw_path}' -> '{content_id}'"
-            )
+            common.log.debug(f"Kobo page-count cleanup: '{raw_path}' -> '{content_id}'")
     if not content_ids:
         return
     deleted: List[str] = []
@@ -477,8 +456,7 @@ def cleanup_deleted_books(driver: Any, paths: List[str]) -> None:
             ).fetchone()
             if still_present is not None:
                 common.log.debug(
-                    f"Kobo page-count cleanup skipped for '{content_id}': "
-                    "book is still in the Kobo database"
+                    f"Kobo page-count cleanup skipped for '{content_id}': " "book is still in the Kobo database"
                 )
                 continue
             deleted.append(content_id)
@@ -489,6 +467,4 @@ def cleanup_deleted_books(driver: Any, paths: List[str]) -> None:
             f"DELETE FROM volume_shortcovers WHERE volumeId IN ({placeholders})",
             deleted,
         )
-    common.log.info(
-        f"Removed {len(deleted)} deleted book(s) from the Kobo page-count spine"
-    )
+    common.log.info(f"Removed {len(deleted)} deleted book(s) from the Kobo page-count spine")

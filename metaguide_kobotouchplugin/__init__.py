@@ -97,9 +97,7 @@ class KoboTouchMetaguideDriver(KOBOTOUCH):
         common.log.debug(f"Initializing {self.name} plugin")
         super().initialize()
 
-    def _device_path_from_contentid(
-        self, content_id: str, mime_type: str, external_id: Optional[str]
-    ) -> Optional[str]:
+    def _device_path_from_contentid(self, content_id: str, mime_type: str, external_id: Optional[str]) -> Optional[str]:
         try:
             path = self.path_from_contentid(content_id, "6", mime_type, None, external_id)
         except Exception:
@@ -169,9 +167,7 @@ class KoboTouchMetaguideDriver(KOBOTOUCH):
 
         return output_path
 
-    def _log_and_show_message(
-        self, message: str, duration: int = 5000, log_level: str = "debug"
-    ) -> None:
+    def _log_and_show_message(self, message: str, duration: int = 5000, log_level: str = "debug") -> None:
         """
         Log a message and show it in the status bar.
 

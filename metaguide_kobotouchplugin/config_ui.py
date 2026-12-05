@@ -157,10 +157,7 @@ class MetaguidingOptions(DeviceOptionsGroupBox):
         self._update_bold_intensity_enabled()
 
     def _update_bold_intensity_enabled(self, *_args: object) -> None:
-        enabled = (
-            self.enable_metaguiding_checkbox.isChecked()
-            and self.bold_style_combo.currentData() != "tag"
-        )
+        enabled = self.enable_metaguiding_checkbox.isChecked() and self.bold_style_combo.currentData() != "tag"
         self.bold_intensity_label.setEnabled(enabled)
         self.bold_intensity_combo.setEnabled(enabled)
 
@@ -241,9 +238,7 @@ class IntelliReadingTab(DeviceConfigTab):
         self.addDeviceWidget(self.page_count_options)
         layout.addStretch(1)
 
-        self.metaguiding_options.enable_metaguiding_checkbox.toggled.connect(
-            self._update_page_fix_enabled
-        )
+        self.metaguiding_options.enable_metaguiding_checkbox.toggled.connect(self._update_page_fix_enabled)
         self._update_page_fix_enabled()
 
     def _update_page_fix_enabled(self, *_args: object) -> None:

@@ -27,9 +27,7 @@ _WORD_RE = re.compile(r"\w+", re.UNICODE)
 # Kobo's XHTML files are XML, but some navigation documents use HTML named
 # entities that ElementTree cannot resolve on its own. Convert the common
 # ones to numeric entities before parsing.
-_NAMED_ENTITY_RE = re.compile(
-    rb"&(nbsp|mdash|ndash|hellip|rsquo|lsquo|ldquo|rdquo|copy|reg|trade);"
-)
+_NAMED_ENTITY_RE = re.compile(rb"&(nbsp|mdash|ndash|hellip|rsquo|lsquo|ldquo|rdquo|copy|reg|trade);")
 _NAMED_ENTITY_VALUES = {
     b"nbsp": b"&#160;",
     b"mdash": b"&#8212;",
@@ -145,11 +143,7 @@ def parse_spine(zip_file: zipfile.ZipFile) -> List[str]:
         href = manifest.get(itemref.get("idref") or "")
         if not href:
             continue
-        path = (
-            posixpath.normpath(posixpath.join(opf_dir, href))
-            if opf_dir
-            else posixpath.normpath(href)
-        )
+        path = posixpath.normpath(posixpath.join(opf_dir, href)) if opf_dir else posixpath.normpath(href)
         path = path.split("#", 1)[0]
         if path:
             spine.append(path)
@@ -275,10 +269,7 @@ def read_structure(device_path: str) -> Optional[KepubStructure]:
             for path in spine:
                 member = _zip_member(zip_file, path)
                 if member is None:
-                    common.log.debug(
-                        f"Spine item '{path}' not found in '{device_path}'; "
-                        "skipping page-count fix"
-                    )
+                    common.log.debug(f"Spine item '{path}' not found in '{device_path}'; " "skipping page-count fix")
                     return None
                 counts.append(count_clean_words(zip_file.read(member)))
                 size = zip_file.getinfo(member).file_size / SIZE_DIVISOR
