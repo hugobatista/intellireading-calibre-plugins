@@ -29,7 +29,7 @@ concurrency:
 jobs:
   lint:
 
-    name: Lints the code using specified linters
+    name: lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
