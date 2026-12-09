@@ -73,7 +73,7 @@ jobs:
           mypy . --ignore-missing-imports
 
       - name: Actionlint
-        uses: hugobatista/github-actions/actionlint@v0.2.0 # v0.2.0
+        uses: hugobatista/github-actions/actionlint@7dbdaf2e4937bd652bbc5b8d6428c06e20a0e4a9 # v0.2.0
         with:
           # renovate: datasource=github-releases depName=rhysd/actionlint
           actionlint-version: 1.7.12
