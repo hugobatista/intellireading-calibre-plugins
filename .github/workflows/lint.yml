@@ -41,7 +41,9 @@ jobs:
           echo "datetime=${datetime}" >> "$GITHUB_OUTPUT"
 
       - name: Display date/time in output (forensics when triaging issues)
-        run: echo ${{ steps.datetime.outputs.datetime }}
+        env:
+          DATETIME: ${{ steps.datetime.outputs.datetime }}
+        run: echo "$DATETIME"
 
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
