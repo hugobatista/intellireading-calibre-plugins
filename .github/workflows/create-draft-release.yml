@@ -27,9 +27,11 @@
         #validates that the version is a valid semver
         - name: Validate version
           id: validate_version
+          env:
+            VERSION: ${{ inputs.version }}
           run: |
-            if [[ ! ${{ inputs.version }} =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-              echo "Invalid version: ${{ inputs.version }}"
+            if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "Invalid version: $VERSION"
               exit 1
             fi
          
@@ -39,7 +41,6 @@
       runs-on: ubuntu-latest
       timeout-minutes: 10
       permissions:
-        id-token: write
         contents: write
       steps:
   
@@ -56,25 +57,30 @@
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       
       - name: Zip plugin folders
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
           cd metaguide_interfaceplugin
-          zip -r ../metaguide_interfaceplugin_${{ inputs.version }}.zip .
+          zip -r "../metaguide_interfaceplugin_$VERSION.zip" .
           cd ../metaguide_filetypeplugin
-          zip -r ../metaguide_filetypeplugin_${{ inputs.version }}.zip .
+          zip -r "../metaguide_filetypeplugin_$VERSION.zip" .
           cd ../metaguide_outputplugin
-          zip -r ../metaguide_outputplugin_${{ inputs.version }}.zip .
+          zip -r "../metaguide_outputplugin_$VERSION.zip" .
           cd ../metaguide_kobotouchplugin
-          zip -r ../metaguide_kobotouchplugin_${{ inputs.version }}.zip .
+          zip -r "../metaguide_kobotouchplugin_$VERSION.zip" .
           cd ..
 
       - name: Create release branch
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          git checkout -b "release/${{ inputs.version }}"
-          git push origin "release/${{ inputs.version }}"
+          git checkout -b "release/$VERSION"
+          git push origin "release/$VERSION"
   
       - name: Create DRAFT release through github cli and upload assets
         env: 
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
         run: |        
-          gh release create ${{ inputs.version }} --title ${{ inputs.version }} --generate-notes --draft 'metaguide_interfaceplugin_${{ inputs.version }}.zip' 'metaguide_filetypeplugin_${{ inputs.version }}.zip' 'metaguide_outputplugin_${{ inputs.version }}.zip' 'metaguide_kobotouchplugin_${{ inputs.version }}.zip'
+          gh release create "$VERSION" --title "$VERSION" --generate-notes --draft "metaguide_interfaceplugin_$VERSION.zip" "metaguide_filetypeplugin_$VERSION.zip" "metaguide_outputplugin_$VERSION.zip" "metaguide_kobotouchplugin_$VERSION.zip"
 
